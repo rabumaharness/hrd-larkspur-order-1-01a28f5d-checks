@@ -1,0 +1,24 @@
+{
+ "_by": {
+  "maker": "openai",
+  "model": "groq-examiner",
+  "mold_version": "1.0.0",
+  "provider": "groq",
+  "source": "model"
+ },
+ "id": "s-r_office-r2",
+ "row": {
+  "at": "2026-12-20T11:00:00+00:00",
+  "id": "r2",
+  "rule": "r_office",
+  "set": {
+   "orders.customer": "office-456",
+   "ticket.text": "Please pause my subscription"
+  },
+  "status": "pending",
+  "text": "Please pause my subscription"
+ },
+ "rules": [
+  "r_office"
+ ]
+}

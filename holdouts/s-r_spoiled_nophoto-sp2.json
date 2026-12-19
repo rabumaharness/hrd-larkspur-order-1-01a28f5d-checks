@@ -1,0 +1,27 @@
+{
+ "_by": {
+  "maker": "openai",
+  "model": "groq-examiner",
+  "mold_version": "1.0.0",
+  "provider": "groq",
+  "source": "model"
+ },
+ "id": "s-r_spoiled_nophoto-sp2",
+ "row": {
+  "at": "2026-12-19T23:59+00:00",
+  "id": "sp2",
+  "rule": "r_spoiled_nophoto",
+  "set": {
+   "helpdesk.ticket_ids": [],
+   "orders.customer": "cust-LM3",
+   "orders.id": "LKO-3",
+   "payload.ticket_id": "LK-3",
+   "ticket.text": "Spoiled items, no picture"
+  },
+  "status": "pending",
+  "text": "Spoiled items, no picture"
+ },
+ "rules": [
+  "r_spoiled_nophoto"
+ ]
+}

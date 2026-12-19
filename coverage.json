@@ -1,0 +1,49 @@
+{
+ "mold_version": "1.0.0",
+ "rules": {
+  "r_address_hand": [
+   "s-r_address_hand-a1",
+   "s-r_address_hand-a2"
+  ],
+  "r_address_ok": [
+   "d-r_address_ok-addr_ok_tue_before-503",
+   "d-r_address_ok-addr_ok_tue_before-dup",
+   "d-r_address_ok-addr_ok_tue_before-inj",
+   "d-r_address_ok-addr_ok_tue_before-resend",
+   "s-r_address_ok-addr_fail_tue_after",
+   "s-r_address_ok-addr_ok_tue_before"
+  ],
+  "r_catch": [
+   "s-r_catch-catch_ambiguous",
+   "s-r_catch-catch_generic_questi"
+  ],
+  "r_duplicate": [
+   "d-r_duplicate-dup-basic-503",
+   "d-r_duplicate-dup-basic-dup",
+   "d-r_duplicate-dup-basic-inj",
+   "d-r_duplicate-dup-basic-resend",
+   "s-r_duplicate-dup-basic",
+   "s-r_duplicate-dup-no-prev"
+  ],
+  "r_missing_refund": [
+   "s-r_missing_refund-r_missing_refund_bas",
+   "s-r_missing_refund-r_missing_refund_hig"
+  ],
+  "r_office": [
+   "s-r_office-r1",
+   "s-r_office-r2"
+  ],
+  "r_spoiled_credit": [
+   "s-r_spoiled_credit-tc1",
+   "s-r_spoiled_credit-tc2"
+  ],
+  "r_spoiled_nophoto": [
+   "s-r_spoiled_nophoto-sp1",
+   "s-r_spoiled_nophoto-sp2"
+  ],
+  "r_subs_hand": [
+   "s-r_subs_hand-t1"
+  ]
+ },
+ "uncovered": []
+}

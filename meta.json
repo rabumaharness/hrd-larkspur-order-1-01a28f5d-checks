@@ -1,0 +1,664 @@
+{
+ "at": 1797701972.653233,
+ "batches": 9,
+ "by_derived": 8,
+ "by_model": 17,
+ "by_template": 0,
+ "dropped": [],
+ "kept": 0,
+ "last_maker": "qwen",
+ "last_model": "or-qwen3.7-flash",
+ "last_provider": "openrouter",
+ "mold": {
+  "approvals": {
+   "comparison": "at_or_above",
+   "decision_event": "approval.decided",
+   "hold_template": "approval_hold",
+   "on_reject": [
+    {
+     "handoff": "approval rejected"
+    }
+   ],
+   "param": "refund_approval_limit",
+   "subject_template": "Refund for order {order_id}"
+  },
+  "calcs": [
+   {
+    "examples": [
+     {
+      "in": {
+       "price": "3.50",
+       "qty": 1
+      },
+      "out": 350
+     }
+    ],
+    "inputs": [
+     "missing_line"
+    ],
+    "name": "line_refund",
+    "spec": "Price of the picked order line (orders.lines price, text like 3.50) times 100 as integer cents, times qty of that line"
+   }
+  ],
+  "change_policy": {
+   "applies_by": "delivery_time"
+  },
+  "client": {
+   "name": "Larkspur Pantry",
+   "timezone": "Europe/Dublin"
+  },
+  "delivery_kinds": [
+   {
+    "entity": "ticket",
+    "entity_key": "payload.ticket_id",
+    "gather": [
+     {
+      "args": {
+       "ticket_id": "payload.ticket_id"
+      },
+      "as": "ticket",
+      "role": "lookup.ticket"
+     },
+     {
+      "args": {
+       "order_id": "payload.order_id"
+      },
+      "as": "orders",
+      "role": "lookup.orders"
+     },
+     {
+      "args": {
+       "order_id": "payload.order_id"
+      },
+      "as": "payments",
+      "role": "lookup.payments"
+     },
+     {
+      "args": {
+       "query": "payload.order_id"
+      },
+      "as": "helpdesk",
+      "optional": true,
+      "role": "search.helpdesk"
+     },
+     {
+      "args": {},
+      "as": "cutoff",
+      "role": "search.cutoff"
+     }
+    ],
+    "kind": "ticket.created",
+    "text": [
+     "ticket.text"
+    ],
+    "time": "ticket.created_at"
+   }
+  ],
+  "derive": {
+   "is_duplicate": {
+    "first_other": {
+     "path": "helpdesk.ticket_ids"
+    },
+    "than": {
+     "path": "payload.ticket_id"
+    }
+   },
+   "is_office": {
+    "starts_with": [
+     {
+      "path": "orders.customer"
+     },
+     {
+      "param": "office_prefix"
+     }
+    ]
+   }
+  },
+  "effects": {
+   "cancel": {
+    "role": "action.cancel"
+   },
+   "credit": {
+    "money": true,
+    "role": "money.issue"
+   },
+   "file_report": {
+    "role": "action.file"
+   },
+   "merge": {
+    "role": "action.merge"
+   },
+   "pause": {
+    "role": "action.pause"
+   },
+   "post": {
+    "role": "notify.post"
+   },
+   "refund": {
+    "money": true,
+    "role": "money.refund"
+   },
+   "reply": {
+    "role": "message.reply"
+   },
+   "request_approval": {
+    "role": "approval.request"
+   },
+   "set_status": {
+    "role": "status.set"
+   },
+   "skip": {
+    "role": "action.skip"
+   },
+   "swap": {
+    "role": "action.swap"
+   },
+   "update_address": {
+    "role": "action.update"
+   }
+  },
+  "errors": {
+   "max_retries": 3,
+   "read_retry_seconds": 30
+  },
+  "facts": [
+   {
+    "keywords": {
+     "cancel": [
+      "cancel",
+      "unsubscribe",
+      "stop my subscription"
+     ],
+     "change_address": [
+      "change address",
+      "new address",
+      "change my address",
+      "deliver to"
+     ],
+     "missing_items": [
+      "missing",
+      "not in box",
+      "didn't receive",
+      "did not receive",
+      "left out"
+     ],
+     "other": [],
+     "pause": [
+      "pause",
+      "hold my subscription",
+      "put on hold"
+     ],
+     "skip": [
+      "skip",
+      "skip my box",
+      "skip this week"
+     ],
+     "spoiled_items": [
+      "spoiled",
+      "rotten",
+      "off",
+      "mouldy",
+      "bad smell",
+      "went bad"
+     ],
+     "swap": [
+      "swap",
+      "replace meal",
+      "change meal",
+      "substitute"
+     ]
+    },
+    "name": "intent",
+    "source": "brief",
+    "type": "enum",
+    "values": [
+     "skip",
+     "pause",
+     "cancel",
+     "change_address",
+     "swap",
+     "missing_items",
+     "spoiled_items",
+     "other"
+    ]
+   },
+   {
+    "keywords": [
+     "photo",
+     "picture",
+     "attached",
+     "image"
+    ],
+    "name": "has_photo",
+    "source": "aoife.work.missing_items_complaint",
+    "type": "bool"
+   },
+   {
+    "name": "new_address",
+    "source": "declan.work.change_delivery_address",
+    "type": "address"
+   },
+   {
+    "keywords": {
+     "1": [
+      "1 week",
+      "one week"
+     ],
+     "2": [
+      "2 weeks",
+      "two weeks"
+     ],
+     "3": [
+      "3 weeks",
+      "three weeks"
+     ],
+     "4": [
+      "4 weeks",
+      "four weeks"
+     ],
+     "5": [
+      "5 weeks",
+      "five weeks"
+     ],
+     "6": [
+      "6 weeks",
+      "six weeks"
+     ],
+     "7": [
+      "7 weeks",
+      "seven weeks"
+     ],
+     "8": [
+      "8 weeks",
+      "eight weeks"
+     ]
+    },
+    "name": "pause_weeks",
+    "source": "brief",
+    "type": "enum",
+    "values": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   {
+    "by": "item",
+    "name": "missing_line",
+    "pick_from": "orders.lines",
+    "source": "aoife.work.missing_items_complaint",
+    "type": "pick",
+    "value": "item"
+   }
+  ],
+  "handoff": {
+   "note_effect": "post",
+   "note_template": "handoff_note",
+   "status": "pending"
+  },
+  "open_questions": [
+   "Store credit approval limit not stated (only refunds 300.00 or more)",
+   "Channel for office approvals is #office-orders, accounts #accounts",
+   "Exact weekly packing report format unknown",
+   "Subscription id source for skip/pause/cancel/swap not in ticket payload",
+   "warn: default: effect refund: required argument reason of payments_refund has no source; set to 'refund' (D79 marked default, check it)",
+   "warn: default: effect credit: required argument reason of payments_issue_credit has no source; set to 'credit' (D79 marked default, check it)",
+   "warn: 10 interview ids removed from cites",
+   "warn: rule r_duplicate: replies come before the merge, which closes the item",
+   "warn: fact 'pause_weeks' is defined but never used",
+   "warn: rule r_office cites nothing",
+   "warn: rule r_duplicate cites nothing",
+   "warn: rule r_address_ok cites nothing",
+   "warn: rule r_address_hand cites nothing",
+   "warn: rule r_subs_hand cites nothing",
+   "warn: rule r_missing_refund cites nothing",
+   "warn: rule r_spoiled_nophoto cites nothing",
+   "warn: rule r_spoiled_credit cites nothing",
+   "warn: rule r_catch cites nothing"
+  ],
+  "params": [
+   {
+    "comparison": "at_or_above",
+    "name": "refund_approval_limit",
+    "source": "aoife.work.approval_limits_for_money",
+    "value": 30000
+   },
+   {
+    "name": "cutoffs",
+    "source": "declan.work.kitchen_cutoff_deadlines",
+    "value": {
+     "sat": "Thursday 18:00",
+     "thu": "Tuesday 18:00",
+     "tue": "Sunday 18:00"
+    }
+   },
+   {
+    "name": "office_prefix",
+    "source": "tomas.hint.office_customers",
+    "value": "office-"
+   }
+  ],
+  "personas": [
+   {
+    "id": "roisin",
+    "owns": [
+     "skip",
+     "pause",
+     "cancel",
+     "duplicates",
+     "escalation"
+    ],
+    "role": "Customer care lead"
+   },
+   {
+    "id": "declan",
+    "owns": [
+     "kitchen",
+     "cutoffs",
+     "address",
+     "swap"
+    ],
+    "role": "Kitchen operations"
+   },
+   {
+    "id": "aoife",
+    "owns": [
+     "refunds",
+     "credits",
+     "approvals"
+    ],
+    "role": "Accounts"
+   },
+   {
+    "id": "tomas",
+    "owns": [
+     "office_customers",
+     "weekly_packing_report"
+    ],
+    "role": "Office accounts"
+   }
+  ],
+  "replies": {
+   "sign_off": "Larkspur Pantry",
+   "style": "warm, brief, plain; say what was done"
+  },
+  "rules": [
+   {
+    "id": "r_office",
+    "kind": "ticket.created",
+    "priority": 1,
+    "source": "tomas.hint.office_customers",
+    "summary": "Office order {order_id}: hand off for office approval",
+    "then": [
+     {
+      "handoff": "office customer: needs Tomas approval in #office-orders (tomas.hint.office_customers)"
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": true,
+       "var": "is_office"
+      },
+      {
+       "fact": "intent",
+       "ne": "other"
+      }
+     ]
+    }
+   },
+   {
+    "id": "r_duplicate",
+    "kind": "ticket.created",
+    "priority": 2,
+    "source": "roisin.work.duplicate_and_repeated_request",
+    "summary": "Duplicate ticket merged into the earlier one, act once",
+    "then": [
+     {
+      "args": {
+       "into_ticket_id": {
+        "var": "is_duplicate"
+       }
+      },
+      "effect": "merge"
+     }
+    ],
+    "when": {
+     "present": true,
+     "var": "is_duplicate"
+    }
+   },
+   {
+    "default": true,
+    "id": "r_address_ok",
+    "kind": "ticket.created",
+    "priority": 10,
+    "source": "declan.work.kitchen_cutoff_deadlines",
+    "summary": "Address updated before cutoff",
+    "then": [
+     {
+      "args": {
+       "address": {
+        "fact": "new_address"
+       }
+      },
+      "effect": "update_address"
+     },
+     {
+      "reply": "address_changed",
+      "vars": {}
+     },
+     {
+      "status": "solved"
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "change_address",
+       "fact": "intent"
+      },
+      {
+       "fact": "new_address",
+       "present": true
+      },
+      {
+       "box_open": {
+        "cutoffs": {
+         "param": "cutoffs"
+        },
+        "day": {
+         "lit": "tue"
+        }
+       },
+       "eq": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "r_address_hand",
+    "kind": "ticket.created",
+    "priority": 11,
+    "source": "declan.work.kitchen_cutoff_deadlines",
+    "summary": "Address change to a person",
+    "then": [
+     {
+      "handoff": "address change: no new address stated or delivery day/cutoff unclear (declan.work.kitchen_cutoff_deadlines)"
+     }
+    ],
+    "when": {
+     "eq": "change_address",
+     "fact": "intent"
+    }
+   },
+   {
+    "default": true,
+    "id": "r_subs_hand",
+    "kind": "ticket.created",
+    "priority": 20,
+    "source": "brief",
+    "summary": "Subscription change to a person",
+    "then": [
+     {
+      "handoff": "subscription id not available on ticket or order; needs a person (open question)"
+     }
+    ],
+    "when": {
+     "fact": "intent",
+     "in": [
+      "skip",
+      "pause",
+      "cancel",
+      "swap"
+     ]
+    }
+   },
+   {
+    "id": "r_missing_refund",
+    "kind": "ticket.created",
+    "priority": 30,
+    "source": "aoife.work.missing_items_complaint",
+    "summary": "Refund missing item at meal price",
+    "then": [
+     {
+      "approval": true,
+      "calc": "line_refund",
+      "money": "refund"
+     },
+     {
+      "reply": "missing_refund",
+      "vars": {}
+     },
+     {
+      "status": "solved"
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "missing_items",
+       "fact": "intent"
+      },
+      {
+       "fact": "missing_line",
+       "present": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "r_spoiled_nophoto",
+    "kind": "ticket.created",
+    "priority": 31,
+    "source": "aoife.work.spoiled_items_complaint",
+    "summary": "Ask for photo, no money",
+    "then": [
+     {
+      "reply": "ask_photo",
+      "vars": {}
+     },
+     {
+      "status": "pending"
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "spoiled_items",
+       "fact": "intent"
+      },
+      {
+       "eq": false,
+       "fact": "has_photo"
+      }
+     ]
+    }
+   },
+   {
+    "id": "r_spoiled_credit",
+    "kind": "ticket.created",
+    "priority": 32,
+    "source": "aoife.work.spoiled_items_complaint",
+    "summary": "Store credit for spoiled meal",
+    "then": [
+     {
+      "approval": true,
+      "calc": "line_refund",
+      "money": "credit"
+     },
+     {
+      "reply": "spoiled_credit",
+      "vars": {}
+     },
+     {
+      "status": "solved"
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "spoiled_items",
+       "fact": "intent"
+      },
+      {
+       "eq": true,
+       "fact": "has_photo"
+      },
+      {
+       "fact": "missing_line",
+       "present": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "r_catch",
+    "kind": "ticket.created",
+    "priority": 99,
+    "source": "roisin.work.escalation_to_person",
+    "summary": "Catch-all hand-off",
+    "then": [
+     {
+      "handoff": "unclear request (roisin.work.escalation_to_person)"
+     }
+    ]
+   }
+  ],
+  "schedule_jobs": [
+   {
+    "content": "Weekly packing report filed Monday 09:00 Europe/Dublin: counts of boxes per delivery day (tue, thu, sat) and subscription numbers",
+    "effect": "file_report",
+    "handler": "packing_report",
+    "kind": "schedule.packing_report",
+    "name": "packing_report",
+    "period": "week",
+    "source": "tomas.work.weekly_packing_report",
+    "templates": [
+     "packing_report_summary"
+    ]
+   }
+  ],
+  "timezone": "Europe/Dublin",
+  "version": "1.0.0",
+  "webhooks": [
+   {
+    "handler": "approval_decided",
+    "type": "approval.decided"
+   },
+   {
+    "handler": "record_only",
+    "type": "refund.settled"
+   }
+  ]
+ },
+ "mold_version": "1.0.0",
+ "new": 25,
+ "rules_changed": 9,
+ "rules_with_model_rows": 9
+}
