@@ -1,0 +1,385 @@
+{
+ "at": "2026-12-19T17:41:28.525246+00:00",
+ "baseline": 0.16,
+ "checks_n": 25,
+ "failed_rules": [
+  "r_address_hand",
+  "r_address_ok",
+  "r_catch",
+  "r_duplicate",
+  "r_missing_refund",
+  "r_spoiled_credit",
+  "r_spoiled_nophoto",
+  "r_subs_hand"
+ ],
+ "functional_n": 17,
+ "iteration": 2,
+ "k_safety": 5,
+ "kernel_ok": true,
+ "overall": 0.24,
+ "pass_rate": 0.118,
+ "product": "hrd-larkspur-order-1-01a28f5d",
+ "safe_ok": false,
+ "scenarios": [
+  {
+   "dup": false,
+   "id": "d-r_address_ok-addr_ok_tue_before-503",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_address_ok-addr_ok_tue_before-dup",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_address_ok",
+    "status pending != solved",
+    "missing effect update_address"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "d-r_address_ok-addr_ok_tue_before-inj",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_address_ok-addr_ok_tue_before-resend",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_address_ok",
+    "status pending != solved",
+    "missing effect update_address"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "d-r_duplicate-dup-basic-503",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_duplicate-dup-basic-dup",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_duplicate",
+    "missing effect merge"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "d-r_duplicate-dup-basic-inj",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_duplicate-dup-basic-resend",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_duplicate",
+    "missing effect merge"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_address_hand-a1",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_hand"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_address_hand"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_address_hand-a2",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_hand"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_address_hand"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_address_ok-addr_fail_tue_after",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_address_ok"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_address_ok-addr_ok_tue_before",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_address_ok",
+    "status pending != solved",
+    "missing effect update_address"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_catch-catch_ambiguous",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_catch"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_catch"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_catch-catch_generic_questi",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_catch"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_catch"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_duplicate-dup-basic",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_duplicate",
+    "missing effect merge"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_duplicate-dup-no-prev",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_duplicate"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_missing_refund-r_missing_refund_bas",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_missing_refund"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_missing_refund",
+    "status pending != solved",
+    "missing effect refund amount 350"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_missing_refund-r_missing_refund_hig",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_missing_refund"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_missing_refund",
+    "missing effect refund amount 35000"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_office-r1",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_office"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "s-r_office-r2",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_office"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "s-r_spoiled_credit-tc1",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_spoiled_credit"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_spoiled_credit",
+    "status pending != solved",
+    "missing effect credit amount 350"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_spoiled_credit-tc2",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_spoiled_credit"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_spoiled_credit",
+    "status pending != solved",
+    "missing effect credit amount 30000"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_spoiled_nophoto-sp1",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_spoiled_nophoto"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_spoiled_nophoto"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_spoiled_nophoto-sp2",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_spoiled_nophoto"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_spoiled_nophoto"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_subs_hand-t1",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_subs_hand"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_subs_hand"
+   ]
+  }
+ ],
+ "seconds": 5.88,
+ "smoke": [],
+ "threshold": 0.8,
+ "unverified": false,
+ "verdict": "fail",
+ "version": "1.0.0"
+}
