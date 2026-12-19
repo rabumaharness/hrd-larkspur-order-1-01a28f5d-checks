@@ -1,0 +1,31 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.1.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r_subs_hand-subs-skip",
+ "row": {
+  "at": "2026-03-04T10:00+00:00",
+  "id": "subs-skip",
+  "no": [
+   "refund",
+   "credit"
+  ],
+  "rule": "r_subs_hand",
+  "set": {
+   "helpdesk.ticket_ids": [],
+   "orders.customer": "cust-LM3",
+   "payload.ticket.text": "I want to skip my subscription this week",
+   "ticket.order_id": "LKO-3",
+   "ticket.ticket_id": "LK-3"
+  },
+  "status": "subscription id not available on ticket or order; needs a person (open question)",
+  "text": "I want to skip my subscription this week"
+ },
+ "rules": [
+  "r_subs_hand"
+ ]
+}

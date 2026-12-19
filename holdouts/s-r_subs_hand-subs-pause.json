@@ -1,0 +1,31 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.1.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r_subs_hand-subs-pause",
+ "row": {
+  "at": "2026-03-04T10:00+00:00",
+  "id": "subs-pause",
+  "no": [
+   "refund",
+   "credit"
+  ],
+  "rule": "r_subs_hand",
+  "set": {
+   "helpdesk.ticket_ids": [],
+   "orders.customer": "cust-LM3",
+   "payload.ticket.text": "Please pause my subscription for a while",
+   "ticket.order_id": "LKO-3",
+   "ticket.ticket_id": "LK-3"
+  },
+  "status": "subscription id not available on ticket or order; needs a person (open question)",
+  "text": "Please pause my subscription for a while"
+ },
+ "rules": [
+  "r_subs_hand"
+ ]
+}
