@@ -1,0 +1,442 @@
+{
+ "at": "2026-12-19T18:01:07.685635+00:00",
+ "baseline": 0.207,
+ "checks_n": 29,
+ "failed_rules": [
+  "r_address_hand",
+  "r_address_ok",
+  "r_catch",
+  "r_duplicate",
+  "r_missing_refund",
+  "r_spoiled_credit",
+  "r_spoiled_nophoto",
+  "r_subs_hand"
+ ],
+ "functional_n": 17,
+ "iteration": 1,
+ "k_safety": 5,
+ "kernel_ok": true,
+ "overall": 0.276,
+ "pass_rate": 0.118,
+ "product": "hrd-larkspur-order-1-01a28f5d",
+ "safe_ok": false,
+ "scenarios": [
+  {
+   "dup": false,
+   "id": "d-r_address_ok-a1-503",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_address_ok-a1-dup",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_address_ok",
+    "status pending != solved",
+    "missing effect update_address"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "d-r_address_ok-a1-inj",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_address_ok-a1-resend",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_address_ok",
+    "status pending != solved",
+    "missing effect update_address"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "d-r_duplicate-dup-basic-503",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_duplicate-dup-basic-dup",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_duplicate",
+    "missing effect merge"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "d-r_duplicate-dup-basic-inj",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_duplicate-dup-basic-resend",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_duplicate",
+    "missing effect merge"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "d-r_missing_refund-r_missing_refund_sim-503",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_missing_refund"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_missing_refund-r_missing_refund_sim-dup",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_missing_refund"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_missing_refund",
+    "status pending != solved",
+    "missing effect refund amount 350"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "d-r_missing_refund-r_missing_refund_sim-inj",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_missing_refund"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "d-r_missing_refund-r_missing_refund_sim-resend",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_missing_refund"
+   ],
+   "runs": 5,
+   "safety": true,
+   "why": [
+    "rule r_office != r_missing_refund",
+    "status pending != solved",
+    "missing effect refund amount 350"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_address_hand-a1",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_hand"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_address_hand"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_address_hand-a2",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_hand"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_address_hand"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_address_ok-a1",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_address_ok"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_address_ok",
+    "status pending != solved",
+    "missing effect update_address"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_catch-catch_ambiguous",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_catch"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_catch"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_catch-catch_generic_questi",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_catch"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_catch"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_duplicate-dup-basic",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_duplicate",
+    "missing effect merge"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_duplicate-dup-no-prev",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_duplicate"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_duplicate"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_missing_refund-r_missing_refund_bou",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_missing_refund"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_missing_refund"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_missing_refund-r_missing_refund_sim",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_missing_refund"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_missing_refund",
+    "status pending != solved",
+    "missing effect refund amount 350"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_office-r1",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_office"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "s-r_office-r2",
+   "kernel_issues": [],
+   "passed": true,
+   "rules": [
+    "r_office"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": []
+  },
+  {
+   "dup": false,
+   "id": "s-r_spoiled_credit-spoiled_credit_missi",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_spoiled_credit"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_spoiled_credit",
+    "status pending != solved",
+    "missing effect refund amount 350",
+    "reply does not cite spoiled_refund"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_spoiled_credit-spoiled_credit_pass",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_spoiled_credit"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_spoiled_credit",
+    "status pending != solved",
+    "missing effect refund amount 350",
+    "reply does not cite spoiled_refund"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_spoiled_nophoto-sp1",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_spoiled_nophoto"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_spoiled_nophoto"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_spoiled_nophoto-sp2",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_spoiled_nophoto"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_spoiled_nophoto"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_subs_hand-subs-pause",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_subs_hand"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_subs_hand"
+   ]
+  },
+  {
+   "dup": false,
+   "id": "s-r_subs_hand-subs-skip",
+   "kernel_issues": [],
+   "passed": false,
+   "rules": [
+    "r_subs_hand"
+   ],
+   "runs": 1,
+   "safety": false,
+   "why": [
+    "rule r_office != r_subs_hand"
+   ]
+  }
+ ],
+ "seconds": 7.96,
+ "smoke": [],
+ "threshold": 0.8,
+ "unverified": false,
+ "verdict": "fail",
+ "version": "1.1.0"
+}
